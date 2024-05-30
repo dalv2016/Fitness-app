@@ -1,0 +1,367 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+ChooseExercisesFragment<|.. ChooseExercisesAdapter
+ChooseExercisesFragment<|.u. ChooseExerciseViewModel
+
+SettingsFragment <|.. SettingsViewModel
+
+CustomDaysListFragment<|.. CustomDaysAdapter
+CustomDaysListFragment<.. CustomDaysListViewModel
+
+SelectedExerciseListFragment<|.. SelectedExercisesListViewModel
+SelectedExerciseListFragment<|.. SelectedListExerciseAdapter
+
+
+ExercisesFragment<|.. ExerciseViewModel
+ExercisesFragment<|..ExerciseAdapter
+
+ExercisesListFragment<|.. ExerciseListViewModel
+ExercisesListFragment<|.. ExerciseAdapter
+
+
+
+ StatisticViewModel .up.|> StatisticFragment
+StatisticViewModel<|.. DateSelectorModel
+DateSelectorAdapter<|.left. DateSelectorModel
+
+TrainingFragment<|.u. DaysViewModel
+TrainingFragment<|.. VpAdapter
+
+DaysFragment<|.u. DaysViewModel
+DaysFragment<|.. DaysAdapter
+
+DaysFragment<|.. DialogManager
+StatisticFragment<|.. DialogManager
+CustomDaysListFragment<|.. DialogManager
+
+SelectedExercisesListViewModel<|.. ExerciseHelper
+ExerciseViewModel<|.. ExerciseHelper
+
+ChooseExercisesAdapter<|.. TimeUtils
+StatisticFragment<|.. TimeUtils
+SelectedListExerciseAdapter<|.. TimeUtils
+WaitingFragment<|.u. TimeUtils
+
+ExerciseListViewModel<.. TrainingTopCardModel
+DaysViewModel<|.. TrainingTopCardModel
+
+CustomDaysListFragment<.u. TrainingUtils
+TrainingFragment<|.. TrainingUtils
+ExerciseListViewModel<.u. TrainingUtils
+VpAdapter<|.. TrainingUtils
+
+class ChooseExercisesFragment  {
+     var newExercises = ""
+     lateinit var adapter: ChooseExercisesAdapter
+     var binding: FragmentChooseExercisesBinding? = null
+     val model: ChooseExerciseViewModel by viewModels()
+     val _binding get() = binding!!
+
+     override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+     fun getArgs()
+     fun initRcView()
+     fun exerciseListObserver()
+    override fun onDestroyView()
+    override fun onClick(exercise: ExerciseModel)
+}
+
+class ChooseExerciseViewModel{
+  fun setData(exercise: ExerciseModel)
+}
+
+class ChooseExercisesAdapter{
+    val exerciseListData = MutableLiveData<List<ExerciseModel>>()
+    private var dayModel: DayModel? = null
+
+     fun getAllExercises()
+     fun getDayById(id: Int)
+     fun updateDay(exercises: String)
+}
+
+
+class CustomDaysListFragment {
+private lateinit var daysAdapter: CustomDaysAdapter
+    private var _binding: FragmentCustomDaysListBinding? = null
+    private val binding get() = _binding!!
+    private val model: CustomDaysListViewModel by viewModels()
+
+        override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+        private fun initRcView()
+        private fun daysListObserver()
+        override fun onDestroyView()
+        override fun onClick(day: DayModel)
+        override fun onDelete(day: DayModel)
+}
+class CustomDaysAdapter{
+  fun setData(day: DayModel, listener: Listener)
+  private fun getExerciseProgress(day: DayModel, context: Context)
+  private fun getExerciseCounterTextColor(day: DayModel, context: Context)
+
+}
+class CustomDaysListViewModel{
+  val daysListData = mainDb.daysDao.getAllDaysByDifficulty("custom").asLiveData(Dispatchers.Main)
+   fun insertDay(dayModel: DayModel)
+    fun deleteDay(day: DayModel)
+
+}
+
+class SelectedExerciseListFragment{
+    private var dayId = -1
+    private lateinit var adapter: SelectedListExerciseAdapter
+    private var binding: FragmentSelectedExerciseListBinding? = null
+    private val _binding get() = binding!!
+    private val model: SelectedExercisesListViewModel by viewModels()
+
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    private fun dayObserver()
+    private fun getArgs()
+    private fun initRcView()
+    private fun createItemTouchHelper()
+    override fun onDestroyView()
+    private fun updateDay()
+    override fun onDelete(pos: Int)
+}
+
+class SelectedListExerciseAdapter{
+  fun setData(day: DayModel, listener: Listener)
+  private fun getTime(time: String)
+
+}
+class SelectedExercisesListViewModel{
+  val daysListData = mainDb.daysDao.getAllDaysByDifficulty("custom").asLiveData(Dispatchers.Main)
+    fun getExercises(id: Int)
+    fun updateDay(exercises: String)
+
+}
+
+class DaysFragment{
+private lateinit var adapter: DaysAdapter
+    private lateinit var binding: FragmentDaysBinding
+    private val model: DaysViewModel by activityViewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    private fun initRcView()
+    private fun updateAdapter()
+    override fun onResume()
+    override fun onClick(day: DayModel)
+     private fun openExerciseListFragment(day: DayModel)
+}
+class DaysAdapter{
+
+  fun setData(day: DayModel, listener: Listener)
+  private fun getExerciseCounterTextColor(day: DayModel, context: Context)
+  private fun getExerciseProgress(day: DayModel, context: Context)
+}
+class DaysViewModel{
+   val daysList = MutableLiveData<List<DayModel>>()
+      val topCardUpdate = MutableLiveData<TrainingTopCardModel>()
+      val isCustomListEmpty = MutableLiveData<Boolean>()
+
+       fun getExerciseDaysByDifficulty(trainingTopCardModel: TrainingTopCardModel)
+       fun getCustomDaysList()
+       private fun getProgress(list: List<DayModel>)
+       fun resetSelectedDay(day: DayModel)
+}
+class ExercisesFragment{
+    private lateinit var binding: ExerciseBinding
+    private var ab: ActionBar? = null
+    private var currentDay: DayModel? = null
+    private val model: ExerciseViewModel by viewModels()
+
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+     private fun updateToolbar()
+     private fun updateExercise()
+     private fun changeButtonText(title: String)
+     private fun updateTime()
+     private fun showTime(exercise: ExerciseModel)
+     private fun setMainColors(isExercise: Boolean)
+     private fun animProgressBar(restTime: Long)
+     override fun onPause()
+}
+class ExerciseAdapter{
+  fun setData(day: DayModel, listener: Listener)
+  private fun getTime(time: String)
+
+}
+class ExerciseViewModel {
+   private var timer: CountDownTimer? = null
+      var updateExercise = MutableLiveData<ExerciseModel>()
+      var updateTime = MutableLiveData<Long>()
+      var updateToolbar = MutableLiveData<String>()
+      var currentDay: DayModel? = null
+      var statisticModel: StatisticModel? = null
+      private var exercisesStack: List<ExerciseModel> = emptyList()
+      private var exercisesOfTheDay: List<ExerciseModel> = emptyList()
+      private var doneExerciseCounter = 0
+      private var doneExerciseCounterToSave = 0
+      private var totalExerciseNumber = 0
+
+      updateDay(dayModel: DayModel)
+      private fun isDayDone()
+      private fun getStatistic()
+      private fun createStatistic()
+      private fun getTimeFromExercise(exerciseModel: ExerciseModel)
+      fun getExercises(day: DayModel)
+      fun startTimer(time: Long)
+      private fun updateToolbar()
+      fun nextExercise()
+      fun onPause()
+}
+class ExercisesListFragment{
+ private var dayModel: DayModel? = null
+     private lateinit var binding: ExercisesListFragmentBinding
+     private lateinit var adapter: ExerciseAdapter
+     private val model: ExerciseListViewModel by activityViewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+     private fun init()
+     private fun exerciseListObserver()
+      private fun topCardObserver()
+       private fun animProgressBar(progress: Int)
+}
+class ExerciseListViewModel{
+      val exerciseList = MutableLiveData<List<ExerciseModel>>()
+      val topCardUpdate = MutableLiveData<TrainingTopCardModel>()
+
+       fun getDayExerciseList(dayModel: DayModel?)
+       fun getTopCardData(dayModel: DayModel)
+
+}
+class StatisticFragment{
+private var currentWeightList: List<WeightModel>? = null
+    private lateinit var yearAdapter: DateSelectorAdapter
+    private lateinit var monthAdapter: DateSelectorAdapter
+    private var _binding: FragmentStatisticBinding? = null
+    private val binding get() = _binding!!
+    private val model: StatisticViewModel by viewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    private fun observeYearList()
+    private fun setSelectedDateForWeight(index: Int, adapter: DateSelectorAdapter)
+    private fun initRcViews()
+    private fun weightListObserver()
+    private fun calendarDateObserver()
+    private fun onCalendarClick()
+    private fun setChartData(tempWeightList: List<WeightModel>)
+    private fun barChartSettings()
+    private fun statisticObserver()
+    override fun onValueSelected(e: Entry?, h: Highlight?)
+    private fun getWeightModelByDay(day: Int): WeightModel?
+}
+class DateSelectorAdapter{
+  fun bind(dateSelectorModel: DateSelectorModel)
+  override fun onCreateViewHolder(parent: ViewGroup, viewType: Int)
+
+}class StatisticViewModel{
+     var year = -1
+     var month = Calendar.getInstance().get(Calendar.MONTH)
+     val eventListData = MutableLiveData<List<EventDay>>()
+     val statisticData = MutableLiveData<StatisticModel>()
+     val yearListData = MutableLiveData<List<DateSelectorModel>>()
+     val weightListData = MutableLiveData<List<WeightModel>>()
+
+      fun getStatisticEvents()
+      fun getStatisticByDate(date: String)
+      fun getYearList()
+      fun getWeightByYearAndMonth()
+      fun saveWeight(weight: Int)
+      fun updateWeight(weightModel: WeightModel)
+ }
+
+class SettingsFragment{
+    private var _binding: FragmentSettingsBinding? = null
+    private val binding get() = _binding!!
+    private val model: SettingsViewModel by viewModels()
+    private val model: StatisticViewModel by viewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    override fun onDestroyView()
+}
+class SettingsViewModel{
+    fun clearData()
+
+}
+
+class TrainingFragment{
+ private lateinit var binding: FragmentTrainingBinding
+    private val model: DaysViewModel by activityViewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    private fun isCustomTrainingEmpty()
+    private fun initVpAdapter(index: Int)
+    private fun topCardObserver()
+     private fun animProgressBar(progress: Int)
+
+}
+class VpAdapter{
+  override fun getItemCount()
+   override fun createFragment(position: Int)
+}
+
+class WaitingFragment{
+ private var ab: ActionBar? = null
+    private lateinit var binding: WaitingFragmentBinding
+    private lateinit var timer: CountDownTimer
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    private fun startTimer()
+    override fun onDetach()
+
+}
+
+class DateSelectorModel{
+    val text: String,
+    val isSelected: Boolean = false
+}
+
+ class TrainingTopCardModel{
+    val imageId: Int,
+    val difficultyTitle: Int,
+    val maxProgress: Int,
+    val progress: Int,
+    val difficulty: String
+}
+object DialogManager{
+fun showDialog(context: Context, mId: Int, listener: Listener)
+fun showWeightDialog(context: Context, listener: WeightListener, weight: String = "")
+}
+enum TimeUtils {
+    val formatter
+    val workOutformatter
+    val cvFormatter
+    fun getTime(time: Long)
+    fun getWorkOutTime
+    fun getCurrentDate()
+    fun getCalendarFromDate(date: String)
+    fun getDateFromCalendar(c: Calendar)
+}
+class ExerciseHelper{
+fun createExercisesStack(list: List<ExerciseModel>)
+fun getExercisesOfTheDay( exercisesIds: String, list: List<ExerciseModel>)
+
+}
+
+object TrainingUtils {
+    const val EASY = "easy"
+    const val MIDDLE = "middle"
+    const val HARD = "hard"
+    const val CUSTOM = "custom"
+
+    val difListType
+    val tabTitles
+    val topCardList
+
+    }
+@enduml
