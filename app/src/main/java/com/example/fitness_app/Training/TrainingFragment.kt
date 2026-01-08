@@ -29,7 +29,7 @@ class TrainingFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (activity as AppCompatActivity).supportActionBar?.title = "Training"
+        (activity as AppCompatActivity).supportActionBar?.title = "Тренування"
         topCardObserver()
         isCustomTrainingEmpty()
         model.getCustomDaysList()

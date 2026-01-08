@@ -5,40 +5,40 @@ import com.example.fitness_app.Statistic.DateSelectorModel
 object UtilsArrays {
     val monthList = listOf(
         DateSelectorModel(
-            "January"
+            "Січень"
         ),
         DateSelectorModel(
-            "February"
+            "Лютий"
         ),
         DateSelectorModel(
-            "March"
+            "Березень"
         ),
         DateSelectorModel(
-            "April"
+            "Квітень"
         ),
         DateSelectorModel(
-            "May"
+            "Травень"
         ),
         DateSelectorModel(
-            "June"
+            "Червень"
         ),
         DateSelectorModel(
-            "July"
+            "Липень"
         ),
         DateSelectorModel(
-            "August"
+            "Травень"
         ),
         DateSelectorModel(
-            "September"
+            "Вересень"
         ),
         DateSelectorModel(
-            "October"
+            "Жовтень"
         ),
         DateSelectorModel(
-            "November"
+            "Листопад"
         ),
         DateSelectorModel(
-            "December"
+            "Грудень"
         )
     )
 }

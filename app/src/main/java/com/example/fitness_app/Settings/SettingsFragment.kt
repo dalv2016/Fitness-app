@@ -28,7 +28,7 @@ class SettingsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Settings"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Налаштування"
         binding.apply {
             clearDataButton.setOnClickListener {
                 DialogManager.showDialog(requireContext(),

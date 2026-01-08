@@ -1,37 +1,37 @@
 <resources>
-    <string name="app_name">FitnesAppCurse</string>
+    <string name="app_name">FitnesApp</string>
     <string name="slogan">На пути к совершенству!</string>
     <string name="day">День:</string>
-    <string name="days">Дни тренировки</string>
-    <string name="exercise">Упражнений</string>
-    <string name="exercises">Упражнения</string>
-    <string name="waiting_message">Упражнения начнутся через:</string>
-    <string name="start">Начать</string>
-    <string name="next">Следущее</string>
+    <string name="days">Дні тренерування</string>
+    <string name="exercise">Вправ</string>
+    <string name="exercises">Вправа</string>
+    <string name="waiting_message">Вправи почнуться через:</string>
+    <string name="start">Почати</string>
+    <string name="next">Наступні</string>
     <string name="done">Готово</string>
-    <string name="waiting">Приготовьтесь</string>
-    <string name="rest">Осталось:</string>
-    <string name="rest_days">дней</string>
-    <string name="reset">Сбросить</string>
-    <string name="alert">Внимание!</string>
-    <string name="back">Отмена</string>
-    <string name="easy">Easy</string>
-    <string name="middle">Middle</string>
-    <string name="hard">Hard</string>
-    <string name="custom">Custom</string>
-    <string name="reset_days_message">Вы действительно хотите сбросить все дни тренировки?</string>
-    <string name="reset_day_message">Хотите сбросить этот день и повторить упражнения?</string>
+    <string name="waiting">Приготуйтесь</string>
+    <string name="rest">Залишилось:</string>
+    <string name="rest_days">днів</string>
+    <string name="reset">Скинути</string>
+    <string name="alert">Увага!</string>
+    <string name="back">Відміна</string>
+    <string name="easy">Легкий</string>
+    <string name="middle">Середній</string>
+    <string name="hard">Важкий</string>
+    <string name="custom">Власний</string>
+    <string name="reset_days_message">Ві дійсно хочете скинути усі дні тренерування?</string>
+    <string name="reset_day_message">Бажаєте повторити день?</string>
 
-    <string name="delete_day">Вы действительно хотите удалить этот день?</string>
-    <string name="selected_exercise_count">Selected exercise count:</string>
-    <string name="exercise_e">Exercise:</string>
-    <string name="exercise_count">Exercise count:</string>
-    <string name="added">added!</string>
-    <string name="all_exercises">All Exercises:</string>
-    <string name="custom_day_list">Custom day list</string>
-    <string name="relax_text">Relax. Next exercise is.</string>
-    <string name="prepare_text">Prepare. Next exercise is.</string>
-    <string name="start_exercises">Start doing the exercise.</string>
+    <string name="delete_day">Ви дійсно хочете видалити цей день?</string>
+    <string name="selected_exercise_count">Кількість обраних вправ:</string>
+    <string name="exercise_e">Вправа:</string>
+    <string name="exercise_count">Кількість вправ:</string>
+    <string name="added">Додано!</string>
+    <string name="all_exercises">Всі вправи:</string>
+    <string name="custom_day_list">Власний список тренувань</string>
+    <string name="relax_text">Відпочівайте. Наступний день:</string>
+    <string name="prepare_text">Приготуйтесь. Наступна вправа:</string>
+    <string name="start_exercises">Почніть виконувати вправу.</string>
 
 
 

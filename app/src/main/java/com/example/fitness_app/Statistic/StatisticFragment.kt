@@ -43,7 +43,7 @@ class StatisticFragment : Fragment(), OnChartValueSelectedListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Statistic"
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Статистика"
         binding.weightEditButton.setOnClickListener {
             DialogManager.showWeightDialog(requireContext(),
                 object : DialogManager.WeightListener {
@@ -53,7 +53,7 @@ class StatisticFragment : Fragment(), OnChartValueSelectedListener {
                         } catch (e: NumberFormatException) {
                             Toast.makeText(
                                 requireContext(),
-                                "Wrong number!", Toast.LENGTH_SHORT
+                                "Невірне значення!", Toast.LENGTH_SHORT
                             ).show()
                         }
 
@@ -207,7 +207,7 @@ class StatisticFragment : Fragment(), OnChartValueSelectedListener {
                 )
                 kcal.text = statisticModel.kcal.toString()
                 date.text = if (TimeUtils.getCurrentDate() == statisticModel.date) {
-                    "Today"
+                    "Сьогодні"
                 } else {
                     statisticModel.date
                 }
@@ -222,7 +222,7 @@ class StatisticFragment : Fragment(), OnChartValueSelectedListener {
         if (weightModel == null) {
             Toast.makeText(
                 requireContext(),
-                "Error editing weight. Day not found",
+                "помилка в налаштуванні дні. День не знайдений",
                 Toast.LENGTH_SHORT
             ).show()
             return

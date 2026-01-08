@@ -68,7 +68,7 @@ class DaysFragment : Fragment(), DaysAdapter.Listener {
             )
         } else if(day.exercises.isEmpty()) {
             Toast.makeText(requireContext(),
-                "This day have not exercises!", Toast.LENGTH_SHORT)
+                "В цьому дні немає тренувань!", Toast.LENGTH_SHORT)
                 .show()
         } else {
             openExerciseListFragment(day)

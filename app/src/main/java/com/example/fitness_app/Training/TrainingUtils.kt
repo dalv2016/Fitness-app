@@ -17,6 +17,6 @@ object TrainingUtils {
         TrainingTopCardModel(R.drawable.easy, R.string.easy, 0, 0, EASY),
         TrainingTopCardModel(R.drawable.middle, R.string.middle, 0, 0, MIDDLE),
         TrainingTopCardModel(R.drawable.hard, R.string.hard, 0, 0, HARD),
-        TrainingTopCardModel(R.drawable.hard, R.string.custom, 0, 0, CUSTOM)
+        TrainingTopCardModel(R.drawable.splash_bg, R.string.custom, 0, 0, CUSTOM)
     )
 }

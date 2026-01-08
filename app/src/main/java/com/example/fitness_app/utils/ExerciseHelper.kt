@@ -24,7 +24,7 @@ class ExerciseHelper @Inject constructor(@ApplicationContext val context: Contex
             )
         }
         tempList.add(
-            ExerciseModel(null, "Nice training", "Exercise day finish", "", false, "congrats.gif", 0)
+            ExerciseModel(null, "Класна треня", "День закінчився", "", false, "congrats.gif", 0)
         )
         return tempList
     }

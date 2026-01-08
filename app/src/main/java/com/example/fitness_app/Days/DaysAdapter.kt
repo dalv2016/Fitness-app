@@ -43,7 +43,7 @@ class DaysAdapter(var listener: Listener) :
             return if (day.isDone) {
                 context.getString(R.string.done)
             } else {
-                "$totalExercises " +context.getString(R.string.exercise) +" | Progress: " +
+                "$totalExercises " +context.getString(R.string.exercise) +" | Прогрес: " +
                         ((day.doneExerciseCounter * 100) / totalExercises) + "%"
             }
         }

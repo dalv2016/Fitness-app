@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
    <item
-       android:title="Training"
        android:id="@+id/trainingFragment"
-       android:icon="@drawable/training"/>
+       android:icon="@drawable/training"
+       android:title="Тренування" />
    <item
-       android:title="Statistic"
        android:id="@+id/statisticFragment"
-       android:icon="@drawable/statistic"/>
+       android:icon="@drawable/statistic"
+       android:title="Статистика" />
    <item
-       android:title="Settings"
        android:id="@+id/settingsFragment"
-       android:icon="@drawable/settings"/>
+       android:icon="@drawable/settings"
+       android:title="Налаштування" />
 </menu>

@@ -103,7 +103,7 @@ class ExerciseViewModel @Inject constructor(private val mainDb: MainDb, private 
 
     private fun updateToolbar() {
         if (doneExerciseCounter % 2 == 0) {
-            val text = "Done: ${doneExerciseCounterToSave++} / $totalExerciseNumber"
+            val text = "Виконано: ${doneExerciseCounterToSave++} / $totalExerciseNumber"
             updateToolbar.value = text
         }
     }

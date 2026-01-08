@@ -35,7 +35,7 @@ class ExercisesListFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         dayModel = getDayFromArguments()
-        (activity as AppCompatActivity).supportActionBar?.title = "Day: ${dayModel?.dayNumber}"
+        (activity as AppCompatActivity).supportActionBar?.title = "День: ${dayModel?.dayNumber}"
         topCardObserver()
         init()
         exerciseListObserver()

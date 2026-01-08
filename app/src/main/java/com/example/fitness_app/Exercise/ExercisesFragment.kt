@@ -76,7 +76,7 @@ class ExercisesFragment : Fragment() {
     }
 
     private fun changeButtonText(title: String) {
-        if (title == "Nice training") {
+        if (title == "Класна треня") {
             binding.bNext.text = getString(R.string.done)
         }
     }

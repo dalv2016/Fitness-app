@@ -63,7 +63,7 @@ class SelectedExerciseListFragment : Fragment(), SelectedListExerciseAdapter.Lis
             dayId = this?.getInt("day_id") ?: -1
             val dayNumber = this?.getInt("day_number") ?: -1
             (requireActivity() as AppCompatActivity)
-                .supportActionBar?.title = "Training Day $dayNumber"
+                .supportActionBar?.title = "День тренування $dayNumber"
             if (dayId != -1){
                 model.getExercises(dayId)
             }
